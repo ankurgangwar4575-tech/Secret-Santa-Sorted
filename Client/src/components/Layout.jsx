@@ -49,7 +49,10 @@ export default function Layout({ children }) {
   }, []);
 
   useEffect(() => {
-    if (!location.hash) return undefined;
+    if (!location.hash) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return undefined;
+    }
     const targetId = decodeURIComponent(location.hash.slice(1));
     const timeout = window.setTimeout(() => {
       document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
