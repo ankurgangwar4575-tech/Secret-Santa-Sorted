@@ -3,15 +3,19 @@ import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { getCurrentUser, joinEvent } from '../api.js';
 import { useToast } from '../components/Toast.jsx';
 
-// Invite links look like:  /join/<eventId>?code=<INVITECODE>
-// The /join page (no event id) accepts a pasted link, or "eventId CODE".
+// Invite links look like:  /#/join/<eventId>?code=<INVITECODE>
+// (HashRouter keeps the route inside the URL hash so static hosts never 404.)
+// The /join page (no event id) accepts a pasted link, "eventId CODE",
+// or a bare invite code.
 function parseInviteInput(text) {
   const t = (text || '').trim();
   if (!t) return { eventId: '', inviteCode: '' };
 
-  // Pasted link or URL: grab the id after /join/ and the ?code= param.
-  const idMatch = t.match(/\/join\/([^/?#\s]+)/);
-  const codeMatch = t.match(/[?&]code=([^&#\s]+)/i);
+  // Pasted link or URL, hash or path style: grab the id after /join/
+  // and the ?code= param. Works for "#/join/..", "/join/.." and bare
+  // "join/.." fragments alike.
+  const idMatch = t.match(/(?:^|[/#])join\/([^/?#\s]+)/i);
+  const codeMatch = t.match(/[?&#]code=([^&#\s]+)/i);
   if (idMatch) {
     return {
       eventId: decodeURIComponent(idMatch[1]),
@@ -24,7 +28,13 @@ function parseInviteInput(text) {
   if (parts.length >= 2) {
     return { eventId: parts[0], inviteCode: parts[1] };
   }
-  return { eventId: parts[0] || '', inviteCode: '' };
+
+  // A single bare value: treat it as both the event id and the invite
+  // code. In fake/demo mode they are the same string, so this joins
+  // straight away; against the real API the server returns a clear
+  // "Event not found" because invite codes cannot be resolved to an
+  // event id without the full link.
+  return { eventId: parts[0] || '', inviteCode: parts[0] || '' };
 }
 
 export default function JoinEventPage() {
@@ -100,7 +110,7 @@ export default function JoinEventPage() {
         <h2>Join an event</h2>
         <p className="muted">
           Paste the invite link your friend sent you (it looks like
-          /join/…?code=…).
+          /#/join/…?code=…).
         </p>
         <form className="stack" onSubmit={onOpenLink}>
           <label>
@@ -108,7 +118,7 @@ export default function JoinEventPage() {
             <input
               value={linkInput}
               onChange={(e) => setLinkInput(e.target.value)}
-              placeholder="http://localhost:5173/join/abc123?code=A1B2C3D4"
+              placeholder="https://your-site.com/#/join/abc123?code=A1B2C3D4"
               required
             />
           </label>

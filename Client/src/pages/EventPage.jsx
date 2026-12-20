@@ -171,7 +171,7 @@ export default function EventPage() {
     );
   }
 
-  const inviteLink = `${window.location.origin}/join/${eventId}?code=${event.inviteCode}`;
+  const inviteLink = `${window.location.origin}${window.location.pathname}#/join/${eventId}?code=${event.inviteCode}`;
 
   return (
     <>
