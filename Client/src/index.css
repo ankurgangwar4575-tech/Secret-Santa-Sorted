@@ -995,6 +995,7 @@ select:focus {
 .header-actions { display:flex; align-items:center; justify-content:flex-end; gap:clamp(10px,1.5vw,22px); }
 .header-home-link { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:0 16px; border:1px solid rgba(255,249,239,.24); border-radius:13px; color:var(--ivory); background:rgba(255,249,239,.06); font-size:.92rem; font-weight:700; text-decoration:none; transition:background-color .18s ease,border-color .18s ease,color .18s ease; }
 .header-home-link:hover { color:var(--gold); background:rgba(255,249,239,.12); border-color:rgba(217,177,95,.5); }
+#how-it-works { scroll-margin-top:24px; }
 .footer-nav a,.footer-nav span { font-size:.92rem; line-height:1.5; }
 .footer-scene { transform:scale(.88); transform-origin:center right; }
 .footer-bottom { margin-top:26px; padding-top:15px; font-size:.8rem; }

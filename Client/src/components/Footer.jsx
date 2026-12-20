@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 function Tree() {
   return (
@@ -13,6 +13,29 @@ function Tree() {
 }
 
 export default function Footer() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  function goToHowItWorks(event) {
+    event.preventDefault();
+    if (location.pathname === '/') {
+      document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (location.hash !== '#how-it-works') navigate('/#how-it-works', { replace: true });
+      return;
+    }
+    navigate('/#how-it-works');
+  }
+
+  function goToHome(event) {
+    event.preventDefault();
+    if (location.pathname === '/') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (location.hash) navigate('/', { replace: true });
+      return;
+    }
+    navigate('/');
+  }
+
   return (
     <footer className="site-footer">
       <div className="footer-inner">
@@ -24,13 +47,13 @@ export default function Footer() {
         <nav className="footer-nav" aria-label="Footer navigation">
           <div>
             <p>Explore</p>
-            <Link to="/">Home</Link>
+            <Link to="/" onClick={goToHome}>Home</Link>
             <Link to="/create">Create an event</Link>
             <Link to="/join">Join an event</Link>
           </div>
           <div>
             <p>Good to know</p>
-            <Link to="/#how-it-works">How it works</Link>
+            <Link to="/#how-it-works" onClick={goToHowItWorks}>How it works</Link>
             <span>Private by design</span>
           </div>
         </nav>

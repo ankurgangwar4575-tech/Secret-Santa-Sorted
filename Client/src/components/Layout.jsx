@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { signOut } from 'aws-amplify/auth';
 import { getCurrentUser } from '../api.js';
 import { USE_FAKE } from '../auth.js';
@@ -20,6 +20,7 @@ function BrandMark() {
 
 export default function Layout({ children }) {
   const navigate = useNavigate();
+  const location = useLocation();
   const [user, setUser] = useState(null);
   const [authStatus, setAuthStatus] = useState('loading');
 
@@ -46,6 +47,15 @@ export default function Layout({ children }) {
         setAuthStatus('unauthenticated');
       });
   }, []);
+
+  useEffect(() => {
+    if (!location.hash) return undefined;
+    const targetId = decodeURIComponent(location.hash.slice(1));
+    const timeout = window.setTimeout(() => {
+      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+    return () => window.clearTimeout(timeout);
+  }, [location.pathname, location.hash]);
 
   return (
     <ToastProvider>
