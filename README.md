@@ -3,24 +3,6 @@
 > **One circle. Fair gifts. Private reveals.**  
 > Built for **WeMakeDevs Winter Hacks (Bharat Builds Tour)** — a privacy-first, serverless Secret Santa gift exchange platform on AWS.
 
----
-
-## Table of Contents
-
-- [Project Objective](#project-objective)
-- [Key Features](#key-features)
-- [Tech Stack](#tech-stack)
-- [Architecture Overview](#architecture-overview)
-- [Privacy & Security Model](#privacy--security-model)
-- [DynamoDB Single-Table Schema](#dynamodb-single-table-schema)
-- [REST API Reference](#rest-api-reference)
-- [Project Structure](#project-structure)
-- [Local Development & Testing](#local-development--testing)
-- [AWS Deployment](#aws-deployment)
-- [Contributors](#contributors)
-
----
-
 ## Project Objective
 
 Organizing a Secret Santa gift exchange across friends in different cities usually breaks down on two real-world problems:
@@ -216,6 +198,6 @@ Copy the CloudFormation outputs (`ApiBaseUrl`, `CognitoUserPoolId`, `CognitoClie
 
 | Name | GitHub |
 |---|---|---|
-| **Member 1** | [@Dhairya-v72](https://github.com/github-username-1) |
-| **Member 2** | [@ansh_khare89](https://github.com/github-username-2) |
-| **Member 3** | [@ankurgangwar4575-tech](https://github.com/github-username-3) |
+| **Member 1** | [@Dhairya-v72](https://github.com/Dhairya-v72) |
+| **Member 2** | [@ansh_khare89](https://github.com/ansh_khare89) |
+| **Member 3** | [@ankurgangwar4575-tech](https://github.com/ankurgangwar4575-tech) |
