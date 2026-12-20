@@ -11,6 +11,7 @@ import {
 import EmptyState from '../components/EmptyState.jsx';
 import { SkeletonCard } from '../components/Skeleton.jsx';
 import { useToast } from '../components/Toast.jsx';
+import { downloadEventIcs, getWhatsAppInviteUrl } from '../utils/share.js';
 
 const AVATAR_COLORS = 6;
 
@@ -191,6 +192,17 @@ export default function EventPage() {
           <span className="invite-link">{inviteLink}</span>
           <CopyInviteButton text={inviteLink} />
         </div>
+        <div className="row" style={{ marginTop: 12 }}>
+          <a className="btn btn-secondary half" href={getWhatsAppInviteUrl(event, inviteLink)} target="_blank" rel="noreferrer">Share on WhatsApp</a>
+          <button className="btn btn-ghost half" type="button" onClick={() => {
+            try {
+              downloadEventIcs(event, inviteLink);
+              toast.success('Calendar event downloaded.');
+            } catch (error) {
+              toast.error(error.message || 'Could not create the calendar file.');
+            }
+          }}>Add to Calendar (.ics)</button>
+        </div>
         <div className="row" style={{ marginTop: 14 }}>
           <Link className="btn btn-primary half" to={`/event/${eventId}/wishlist`}>
             My wishlist
@@ -198,6 +210,9 @@ export default function EventPage() {
           <Link className="btn btn-secondary half" to={`/event/${eventId}/reveal`}>
             Reveal
           </Link>
+        </div>
+        <div style={{ marginTop: 12 }}>
+          <Link className="btn btn-ghost btn-small" to={`/event/${eventId}/privacy-check`}>Privacy Check</Link>
         </div>
       </section>
 

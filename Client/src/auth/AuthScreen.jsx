@@ -227,13 +227,19 @@ const components = {
 export default function AuthScreen({ children }) {
   return (
     <ThemeProvider theme={theme}>
-      <Authenticator
-        loginMechanisms={['email']}
-        formFields={formFields}
-        components={components}
-      >
-        {children}
-      </Authenticator>
+      <div className="auth-page">
+        <div className="auth-card-wrap">
+          <section className="auth-form-panel" aria-label="Account access">
+          <Authenticator
+            loginMechanisms={['email']}
+            formFields={formFields}
+            components={components}
+          >
+            {children}
+          </Authenticator>
+          </section>
+        </div>
+      </div>
     </ThemeProvider>
   );
 }

@@ -39,12 +39,12 @@ const STEPS = [
 export default function HomePage() {
   return (
     <>
-      <section className="hero hero-home">
-        <div className="hero-copy">
+      <section className="hero hero-home relative isolate overflow-hidden rounded-[2rem] border border-white/15 shadow-2xl">
+        <div className="hero-copy relative z-10 max-w-3xl">
           <p className="eyebrow">A more thoughtful Secret Santa</p>
-          <h2>Make Christmas magical, even from miles apart.</h2>
-          <p className="tagline">Draw names. Share wishlists. Keep surprises alive.</p>
-          <div className="row hero-actions">
+          <h2 className="text-5xl font-semibold leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">Make Christmas Magical, Even From Miles Apart.</h2>
+          <p className="tagline mt-5 text-lg leading-relaxed sm:text-xl">Draw names. Share wishlists. Keep surprises alive, wherever your circle calls home.</p>
+          <div className="row hero-actions mt-8 flex flex-wrap gap-3">
             <Link className="btn btn-primary half" to="/create">Create an event <span aria-hidden="true">→</span></Link>
             <Link className="btn btn-secondary half" to="/join">Join with an invite</Link>
           </div>
@@ -63,13 +63,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="home-section how-section">
+      <section className="home-section how-section py-4 sm:py-8" id="how-it-works">
         <div className="section-heading">
           <p className="eyebrow">Simple by design</p>
           <h3>All the magic, none of the admin.</h3>
           <p>Set the circle in motion in three calm, private steps.</p>
         </div>
-        <ol className="steps">
+        <ol className="steps grid grid-cols-1 gap-5 md:grid-cols-3">
           {STEPS.map((step, i) => (
             <li className="step" key={step.title}>
               <span className="step-number">0{i + 1}</span>
@@ -83,13 +83,13 @@ export default function HomePage() {
         </ol>
       </section>
 
-      <section className="trust-grid">
+      <section className="trust-grid grid grid-cols-1 gap-4 md:grid-cols-3">
         <article className="trust-card"><span className="trust-icon">⌁</span><h3>Private reveals</h3><p>Every match stays between you and the person you draw.</p></article>
         <article className="trust-card"><span className="trust-icon">♡</span><h3>Thoughtful gifting</h3><p>Wishlists make every surprise feel personal, never guesswork.</p></article>
         <article className="trust-card"><span className="trust-icon">✦</span><h3>Fair circles</h3><p>Smart exclusions keep couples, flatmates, and siblings apart.</p></article>
       </section>
 
-      <section className="home-cta">
+      <section className="home-cta flex-col rounded-3xl sm:flex-row">
         <div>
           <p className="eyebrow">Ready when your people are</p>
           <h3>Make this year’s exchange one to remember.</h3>

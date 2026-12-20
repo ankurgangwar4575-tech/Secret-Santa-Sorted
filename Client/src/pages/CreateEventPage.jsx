@@ -26,11 +26,11 @@ export default function CreateEventPage() {
   }
 
   return (
-    <section className="card form-card">
+    <section className="card form-card mx-auto max-w-2xl rounded-3xl border border-white/60 p-6 shadow-xl sm:p-10">
       <p className="eyebrow">Start a new circle</p>
       <h2>Create your event</h2>
       <p className="muted">You’ll be the organizer. Invite friends with one private link when you’re ready.</p>
-      <form className="stack" onSubmit={onSubmit}>
+      <form className="stack grid gap-5" onSubmit={onSubmit}>
         <label>
           Event name
           <input

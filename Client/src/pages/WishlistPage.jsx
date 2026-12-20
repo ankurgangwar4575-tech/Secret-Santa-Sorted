@@ -67,7 +67,7 @@ export default function WishlistPage() {
   }
 
   return (
-    <section className="card">
+    <section className="card rounded-3xl border border-white/60 p-6 shadow-xl sm:p-9">
       <h2>My wishlist</h2>
       <p className="muted">Only you and the person who draws you will see this after the reveal.</p>
 

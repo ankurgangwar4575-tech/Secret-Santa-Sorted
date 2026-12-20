@@ -58,7 +58,11 @@ export async function getSessionUser() {
   }
   const email = payload.email ? String(payload.email) : '';
   // The pool only stores email, so "name" falls back to the email address.
-  const name = payload.name ? String(payload.name) : email;
+  const name = payload.given_name
+    ? String(payload.given_name)
+    : payload.name
+      ? String(payload.name).trim().split(/\s+/)[0]
+      : email.split('@')[0];
   return { userId: String(payload.sub), name, email };
 }
 

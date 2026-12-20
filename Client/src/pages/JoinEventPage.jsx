@@ -95,7 +95,7 @@ export default function JoinEventPage() {
   // ---- Mode 1: no event id -> ask for the invite link ----
   if (!eventIdFromUrl) {
     return (
-      <section className="card form-card">
+      <section className="card form-card mx-auto max-w-2xl rounded-3xl border border-white/60 p-6 shadow-xl sm:p-10">
         <p className="eyebrow">You’re invited</p>
         <h2>Join an event</h2>
         <p className="muted">
@@ -122,7 +122,7 @@ export default function JoinEventPage() {
 
   // ---- Mode 2: event id in the URL -> confirm name + code, then join ----
   return (
-    <section className="card form-card">
+    <section className="card form-card mx-auto max-w-2xl rounded-3xl border border-white/60 p-6 shadow-xl sm:p-10">
       <p className="eyebrow">You’re invited</p>
       <h2>Join an event</h2>
       <p className="muted">You are signed in. Confirm your name and join.</p>
