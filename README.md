@@ -194,10 +194,7 @@ Copy the CloudFormation outputs (`ApiBaseUrl`, `CognitoUserPoolId`, `CognitoClie
 
 ---
 
-## Contributors
-
-| Name | GitHub |
-|---|---|---|
-| **Member 1** | [@Dhairya-v72](https://github.com/Dhairya-v72) |
-| **Member 2** | [@ansh_khare89](https://github.com/ansh_khare89) |
-| **Member 3** | [@ankurgangwar4575-tech](https://github.com/ankurgangwar4575-tech) |
+## Contributors---|
+- **Member 1:** [@Dhairya-v72](https://github.com/Dhairya-v72)
+- **Member 2:** [@ansh-khare89](https://github.com/ansh-khare89)
+- **Member 3:** [@ankurgangwar4575-tech](https://github.com/ankurgangwar4575-tech)
