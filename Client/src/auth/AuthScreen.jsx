@@ -2,8 +2,6 @@ import { useAuthenticator } from '@aws-amplify/ui-react';
 import { Authenticator, ThemeProvider, createTheme } from '@aws-amplify/ui-react';
 import { I18n } from 'aws-amplify/utils';
 
-// Friendlier wording for common Cognito errors. Keys must match the exact
-// English strings the auth machine surfaces; anything unmapped passes through.
 I18n.putVocabulariesForLanguage('en', {
   'Incorrect username or password.':
     'That email and password do not match. Try again, or reset your password.',
