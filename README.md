@@ -10,10 +10,6 @@ A privacy-first, serverless Secret Santa gift exchange platform built on **AWS**
 [![Node.js](https://img.shields.io/badge/Node.js-22.x-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
-[![Tests](https://img.shields.io/badge/Jest-47%20Tests%20Passing-C21325?style=for-the-badge&logo=jest&logoColor=white)](#local-development--testing)
-
-[Objective](#-project-objective) • [Features](#-key-features) • [Tech Stack](#-tech-stack) • [Architecture](#-architecture-overview) • [Privacy](#-privacy--security-model) • [API](#-rest-api-reference) • [Deploy](#-aws-deployment) • [Contributors](#-contributors)
-
 </div>
 
 ---
@@ -85,8 +81,6 @@ flowchart LR
 
 ## 🗄️ DynamoDB Single-Table Schema
 
-**Table:** `${AWS::StackName}-SecretSantaTable` (`PK` String, `SK` String, `GSI1`: `GSI1PK` / `GSI1SK`)
-
 | Entity | `PK` | `SK` | `GSI1PK` / `GSI1SK` | Key Attributes |
 |---|---|---|---|---|
 | **EVENT** | `EVENT#<eventId>` | `METADATA` | `INVITE#<inviteCode>` / `EVENT#<eventId>` | `eventId`, `name`, `budget`, `eventDate`, `organizerId`, `status`, `inviteCode`, `exclusions`, `drawVersion`, `createdAt` |
@@ -97,8 +91,6 @@ flowchart LR
 ---
 
 ## 📡 REST API Reference
-
-> Full specification in [docs/api-contract.md](docs/api-contract.md). All routes except `GET /health` require `Authorization: Bearer <Cognito_JWT_Token>`.
 
 | Method & Endpoint | Access | Purpose |
 |---|---|---|
@@ -124,9 +116,6 @@ flowchart LR
 
 ```text
 Secret-Santa-Sorted/
-├── docs/
-│   ├── PROJECT_CONTEXT.md       # Architecture, privacy rules, DynamoDB schema
-│   └── api-contract.md          # REST API contract for frontend/backend alignment
 ├── server/                      # AWS SAM backend (CommonJS, Node.js 22)
 │   ├── template.yaml            # SAM template (DynamoDB, Cognito, HTTP API, 12 Lambdas)
 │   ├── samconfig.toml           # SAM deployment configuration
